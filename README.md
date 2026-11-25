@@ -1,10 +1,32 @@
 # BOUH! Delivery
 
+## Architecture technique vérifiée par lecture
+
+```mermaid
+flowchart LR
+ Controls[Keyboard and touch] --> Engine[Game simulation]
+ Levels[Ten mission definitions] --> Engine
+ Engine --> Canvas[Canvas 2D]
+ Engine --> Audio[Web Audio]
+ Engine --> Save[Local progression]
+```
+
+[dist/engine.js](dist/engine.js) contient une simulation de conduite avec aléa injectable, collisions, bonus et progression. [dist/levels.js](dist/levels.js) définit dix missions, trois boss et deux modes. Le lance-bonbons fictif est limité à deux tirs par seconde de simulation. La géométrie et le rendu sont séparés. Il s'agit d'un jeu, pas d'un service de livraison ou de paiement.
+
+Qualification proposée : scénarios reproductibles avec aléa injecté, contrôle des collisions, sauvegarde, commandes tactiles et parité de l'édition autonome avec dist/. Aucun test exécuté, contrôle HTTP ou déploiement nouveau.
+
+## English overview
+
+BOUH! Delivery is a fictional Halloween driving arcade game with ten missions, three bosses, two difficulties, Canvas rendering, synthesized audio and local progression. Standalone and modular editions need separate verification. No new runtime validation was performed.
+
+[Notice de droits](LICENSE.md) : droits réservés, droits tiers préservés.
+
+
 Un jeu de voiture d’Halloween en français, en Canvas et JavaScript natif. Dracula attend ses bonbons ; son dentiste préfère les brocolis.
 
 ## Jouer
 
-[Ouvrir le jeu](https://bouh-delivery-niko-1020.nikoju.chatgpt.site)
+[Adresse historique du jeu (non vérifiée ici)](https://bouh-delivery-niko-1020.nikoju.chatgpt.site)
 
 Pour jouer localement, servir le dossier `dist` avec un serveur HTTP, par exemple :
 
